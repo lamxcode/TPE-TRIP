@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TAIPEI 2026 // 4D3N 攝影行程手冊</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            leica: {
+              red: '#E20613',
+              dark: '#0D0E10',
+              card: '#16181C',
+              border: '#272A30',
+              muted: '#8E94A0',
+              amber: '#F59E0B',
+              rain: '#38BDF8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & touch ergonomics */
+    body {
+      background-color: #0D0E10;
+      color: #F3F4F6;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .viewfinder-corner {
+      position: relative;
+    }
+    .viewfinder-corner::before,
+    .viewfinder-corner::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+    }
+    .viewfinder-corner::before {
+      top: 8px;
+      left: 8px;
+      border-top: 1.5px solid;
+      border-left: 1.5px solid;
+    }
+    .viewfinder-corner::after {
+      bottom: 8px;
+      right: 8px;
+      border-bottom: 1.5px solid;
+      border-right: 1.5px solid;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 antialiased selection:bg-leica-red selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="bg-zinc-900/95 backdrop-blur-md border border-zinc-700 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-medium tracking-wide">
+      <span class="w-2 h-2 rounded-full bg-leica-red animate-pulse"></span>
+      <span id="toast-msg">已複製到剪貼簿</span>
+    </div>
+  </div>
+
+  <!-- Main Container (Mobile-First Editorial Frame) -->
+  <div class="max-w-lg mx-auto px-4 pt-4">
+
+    <!-- Top Camera Status Bar -->
+    <header class="mb-4">
+      <div class="flex items-center justify-between text-[11px] font-mono text-leica-muted uppercase tracking-widest mb-2 px-1">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-leica-red"></span>
+          <span>REC // TPE-2026</span>
+        </div>
+        <span>15–18 DEC · 3 PAX</span>
+      </div>
+
+      <!-- Trip Overview Card (Viewfinder Aesthetic) -->
+      <div class="bg-leica-card border border-leica-border rounded-2xl p-4 viewfinder-corner shadow-xl">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-200 text-[11px] font-mono font-semibold tracking-wide mb-1.5">
+              <span>TAIPEI 2026 // 12.15–12.18</span>
+              <span>·</span>
+              <span class="text-leica-red font-bold">v0.31</span>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight text-white">台北 4日3夜 行程手冊</h1>
+            <p class="text-xs text-leica-muted mt-0.5">建築線條 · 街頭光影 · 藍調時刻 · 一晚一夜市</p>
+          </div>
+          <div class="text-right font-mono shrink-0">
+            <div class="text-xs text-zinc-400">TWD → HKD</div>
+            <div id="header-rate-display" class="text-sm font-bold text-amber-400">0.2369</div>
+          </div>
+        </div>
+
+        <!-- Flight & Base Hotel Quick Info Grid -->
+        <div class="grid grid-cols-2 gap-2 mt-3.5 pt-3.5 border-t border-leica-border/80 text-xs">
+          <div class="bg-zinc-900/80 rounded-xl p-2.5 border border-zinc-800/80">
+            <div class="text-[10px] font-mono text-leica-muted uppercase">OUTBOUND // 12.15</div>
+            <div class="font-semibold text-zinc-100 mt-0.5">GBA HB702 <span class="text-amber-400 font-mono">08:45</span></div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">06:45 HKIA 集合 · 20kg 寄艙</div>
+          </div>
+          <div class="bg-zinc-900/80 rounded-xl p-2.5 border border-zinc-800/80">
+            <div class="text-[10px] font-mono text-leica-muted uppercase">RETURN // 12.18</div>
+            <div class="font-semibold text-zinc-100 mt-0.5">GBA HB729 <span class="text-zinc-400 font-mono">深宵</span></div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">20:00 昆明館拎行李出發</div>
+          </div>
+        </div>
+
+        <!-- Base Hotel Bar -->
+        <div class="mt-2.5 bg-zinc-900/90 rounded-xl p-3 border border-zinc-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-mono text-leica-muted uppercase flex items-center gap-1.5">
+              <span>BASE CAMP · 15:00後入住 / 11:00前退房</span>
+            </div>
+            <div class="font-semibold text-sm text-white truncate mt-0.5">旅居文旅西門驛站昆明館</div>
+            <div class="text-[11px] text-zinc-400 truncate">台北市萬華區昆明街46號</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="copyText('台北市萬華區昆明街46號（旅居文旅西門驛站昆明館）', '已複製酒店中文地址（方便叫車）')" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 transition" title="複製中文地址">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=旅居文旅西門驛站昆明館+台北市萬華區昆明街46號" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-white text-black font-semibold text-xs hover:bg-zinc-200 active:scale-95 transition flex items-center gap-1">
+              <span>地圖</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Weather / Rain Mode Switch -->
+    <section class="mb-4">
+      <div class="bg-leica-card border border-leica-border rounded-2xl p-2 flex items-center justify-between gap-2">
+        <div class="pl-2">
+          <div class="text-[10px] font-mono text-leica-muted uppercase">WEATHER MODE · 預報 60–75% 雨</div>
+          <div id="weather-status-label" class="text-xs font-semibold text-zinc-200">微雨／晴天首選路線</div>
+        </div>
+        <div class="flex bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+          <button id="btn-weather-normal" onclick="setWeatherMode('normal')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-zinc-800 text-white shadow">
+            微雨／晴天首選
+          </button>
+          <button id="btn-weather-rain" onclick="setWeatherMode('rain')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white flex items-center gap-1">
+            <span>☔ 大雨室內／有蓋備案</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main View Switcher Content -->
+    <main id="main-content">
+
+      <!-- VIEW 1: ITINERARY (Days 1-4) -->
+      <div id="view-itinerary" class="space-y-4">
+        <!-- Day Selector Pills -->
+        <div class="grid grid-cols-4 gap-1.5 bg-leica-card p-1.5 rounded-2xl border border-leica-border sticky top-2 z-30 backdrop-blur-md bg-opacity-95 shadow-lg">
+          <button onclick="selectDay(1)" id="day-tab-1" class="day-tab py-2.5 rounded-xl text-center transition-all bg-leica-red text-white font-bold shadow">
+            <div class="text-[10px] font-mono opacity-80">12/15 TUE</div>
+            <div class="text-xs">DAY 1</div>
+          </button>
+          <button onclick="selectDay(2)" id="day-tab-2" class="day-tab py-2.5 rounded-xl text-center transition-all text-zinc-400 hover:text-white font-medium">
+            <div class="text-[10px] font-mono opacity-75">12/16 WED</div>
+            <div class="text-xs">DAY 2</div>
+          </button>
+          <button onclick="selectDay(3)" id="day-tab-3" class="day-tab py-2.5 rounded-xl text-center transition-all text-zinc-400 hover:text-white font-medium">
+            <div class="text-[10px] font-mono opacity-75">12/17 THU</div>
+            <div class="text-xs">DAY 3</div>
+          </button>
+          <button onclick="selectDay(4)" id="day-tab-4" class="day-tab py-2.5 rounded-xl text-center transition-all text-zinc-400 hover:text-white font-medium">
+            <div class="text-[10px] font-mono opacity-75">12/18 FRI</div>
+            <div class="text-xs">DAY 4</div>
+          </button>
+        </div>
+
+        <!-- Day Header Banner -->
+        <div id="day-banner" class="px-1"></div>
+
+        <!-- Timeline Cards Container -->
+        <div id="timeline-container" class="space-y-3.5"></div>
+      </div>
+
+      <!-- VIEW 2: CURRENCY & CASH TRACKER -->
+      <div id="view-currency" class="hidden space-y-4">
+        <!-- Live Rate Calculator -->
+        <div class="bg-leica-card border border-leica-border rounded-2xl p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[10px] font-mono text-amber-400 uppercase tracking-wider">CUSTOM RATE // 找換店自訂匯率</span>
+              <h2 class="text-base font-bold text-white">台幣即時換算器</h2>
+            </div>
+            <span id="rate-badge-display" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-mono text-xs text-amber-400 font-bold">1 TWD = 0.2369 HKD</span>
+          </div>
+
+          <!-- Custom Exchange Rate Setter -->
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-2.5 mb-3 flex items-center gap-2">
+            <span class="text-[11px] font-mono text-zinc-400 shrink-0 pl-1">自訂匯率:</span>
+            <div class="relative flex-1 min-w-0">
+              <input type="number" step="0.0001" id="custom-rate-input" inputmode="decimal" placeholder="0.2369" class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-lg py-1.5 px-2.5 font-mono text-xs font-bold text-white outline-none" />
+            </div>
+            <button onclick="updateCustomRate()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-95 text-zinc-950 font-bold text-xs shrink-0 transition">
+              套用
+            </button>
+            <button onclick="resetCustomRate()" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-300 font-mono text-[11px] shrink-0 transition" title="重設為 0.2369">
+              0.2369
+            </button>
+          </div>
+
+          <!-- TWD Input -->
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-mono text-leica-muted mb-1">輸入新台幣 (TWD / NT$)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-zinc-400">NT$</span>
+                <input type="number" id="twd-input" inputmode="decimal" placeholder="0" oninput="convertFromTWD()" class="w-full bg-zinc-950 border border-zinc-700 focus:border-leica-red rounded-xl py-3 pl-12 pr-4 font-mono text-lg font-bold text-white outline-none transition" />
+              </div>
+            </div>
+
+            <!-- Converted Outputs (HKD Only) -->
+            <div class="pt-1">
+              <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 flex items-center justify-between">
+                <div>
+                  <div id="formula-forward-label" class="text-[10px] font-mono text-leica-muted">港幣約值 (HKD) · 台幣 × 0.2369</div>
+                  <div id="hkd-output" class="font-mono text-xl font-bold text-white mt-0.5">HK$ 0.0</div>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500">HKD ONLY</span>
+              </div>
+            </div>
+
+            <!-- Reverse HKD -> TWD -->
+            <div class="pt-3 border-t border-leica-border/80">
+              <label id="formula-reverse-label" class="block text-[11px] font-mono text-leica-muted mb-1">反向換算：港幣 (HKD) ÷ 0.2369 → 台幣 (TWD)</label>
+              <div class="flex items-center gap-2">
+                <div class="relative flex-1">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-zinc-400">HK$</span>
+                  <input type="number" id="hkd-input" inputmode="decimal" placeholder="100" oninput="convertFromHKD()" class="w-full bg-zinc-950 border border-zinc-800 focus:border-zinc-600 rounded-xl py-2.5 pl-11 pr-3 font-mono text-sm text-white outline-none" />
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 font-mono text-sm font-semibold text-amber-400 shrink-0">
+                  = <span id="twd-reverse-output">NT$ 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customizable Cash Wallet Tracker -->
+        <div class="bg-leica-card border border-leica-border rounded-2xl p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <span id="cash-initial-label" class="text-[10px] font-mono text-leica-muted uppercase">CASH WALLET // 初始現鈔 NT$4,500</span>
+              <h3 class="text-base font-bold text-white">夜市與小店現金餘額</h3>
+            </div>
+            <button onclick="clearExpensesOnly()" class="text-[11px] font-mono text-zinc-400 hover:text-leica-red underline">清空支出紀錄</button>
+          </div>
+
+          <!-- Custom Starting Cash Balance Setter -->
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-2.5 mb-3 flex items-center gap-2">
+            <span class="text-[11px] font-mono text-zinc-400 shrink-0 pl-1">設定初始現金:</span>
+            <div class="relative flex-1 min-w-0">
+              <span class="absolute left-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-zinc-400">NT$</span>
+              <input type="number" id="custom-initial-input" inputmode="numeric" placeholder="4500" class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-lg py-1.5 pl-10 pr-2 font-mono text-xs font-bold text-white outline-none" />
+            </div>
+            <button onclick="updateInitialCash()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-95 text-zinc-950 font-bold text-xs shrink-0 transition">
+              儲存
+            </button>
+          </div>
+
+          <!-- Balance Display -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 my-3">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs text-zinc-400">剩餘台幣現金</span>
+              <span id="cash-remaining-hkd" class="font-mono text-xs text-zinc-400">≈ HK$1,076</span>
+            </div>
+            <div id="cash-remaining-twd" class="font-mono text-3xl font-bold text-emerald-400 mt-1">NT$ 4,500</div>
+            <div class="w-full bg-zinc-900 h-2 rounded-full overflow-hidden mt-3">
+              <div id="cash-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 100%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-mono text-zinc-500 mt-1.5">
+              <span>已使：<span id="cash-spent-total">NT$ 0</span></span>
+              <span>提示：便利店/商場優先用 Apple Pay</span>
+            </div>
+          </div>
+
+          <!-- Add Expense Form -->
+          <div class="flex gap-2 mb-3">
+            <input type="text" id="expense-note" placeholder="項目 (如: 寧夏蚵仔煎)" class="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-zinc-600" />
+            <input type="number" id="expense-amount" inputmode="numeric" placeholder="NT$" class="w-24 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 font-mono text-xs text-white outline-none focus:border-leica-red" />
+            <button onclick="addCashExpense()" class="px-4 py-2.5 rounded-xl bg-leica-red hover:bg-red-600 active:scale-95 text-white font-semibold text-xs shrink-0 transition">
+              扣數
+            </button>
+          </div>
+
+          <!-- Expense Log -->
+          <div id="expense-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+
+          <!-- Local Storage Privacy Note -->
+          <div class="mt-3 pt-2.5 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span>每部機獨立儲存於瀏覽器，與同行朋友互不影響</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: PACKING CHECKLIST -->
+      <div id="view-prep" class="hidden space-y-4">
+        <!-- Pre-Departure & Gear Checklist -->
+        <div class="bg-leica-card border border-leica-border rounded-2xl p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[10px] font-mono text-leica-muted uppercase">PRE-FLIGHT CHECK // 每部機獨立儲存，互不影響</span>
+              <h2 class="text-base font-bold text-white">出發前與攝影器材清單</h2>
+            </div>
+            <span id="checklist-counter" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-emerald-400 font-bold">0/8</span>
+          </div>
+
+          <div id="checklist-container" class="space-y-2"></div>
+
+          <div class="mt-4 pt-3 border-t border-leica-border/80 flex justify-between items-center text-[11px] text-leica-muted">
+            <span>建議 12月14日晚完成最後檢查</span>
+            <button onclick="resetChecklist()" class="text-zinc-400 hover:text-white underline">重設清單</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar (Single-Hand Thumb Zone) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800/90 pb-safe">
+    <div class="max-w-lg mx-auto grid grid-cols-3 gap-1 p-2">
+      <button onclick="switchMainTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl bg-zinc-900 text-white transition">
+        <svg class="w-5 h-5 mb-0.5 text-leica-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="text-[11px] font-semibold">行程路線</span>
+      </button>
+
+      <button onclick="switchMainTab('currency')" id="nav-currency" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-zinc-400 hover:text-white transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[11px] font-medium">匯率 / 記帳</span>
+      </button>
+
+      <button onclick="switchMainTab('prep')" id="nav-prep" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-zinc-400 hover:text-white transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span class="text-[11px] font-medium">準備清單</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // --- DATA: 4-DAY TAIPEI PHOTOGRAPHY ITINERARY (v0.31) ---
+    const itineraryData = {
+      1: {
+        date: "12月15日 (星期二)",
+        title: "西門街拍暖身 ＋ 大稻埕藍調 ＋ 寧夏夜市",
+        subtitle: "重點：紅磚幾何線條、迪化街遮雨騎樓、碼頭河岸藍調",
+        weatherNote: "預報 19–22°C · 70% 微雨機率（迪化街百年長騎樓極啱避雨街拍）",
+        events: [
+          {
+            time: "06:45",
+            title: "HKIA 香港國際機場集合出發 (HB702)",
+            transportTag: "大灣區航空 HB702 · 08:45 起飛 → 桃園機場",
+            lensTag: "CHECK-IN // 20kg 寄艙行李",
+            foodTag: null,
+            desc: "06:45 準時於香港國際機場集合辦理登機。出發前最後確認：護照、親筆簽名 A4 入台證、HKID，以及尿袋（行動電源）與相機備用電池必須跟身手提上機。",
+            rainBackup: "香港出發及機艙行程不受台北天氣影響，隨身袋先備好輕便摺傘及相機抹鏡布。",
+            mapQuery: "香港國際機場"
+          },
+          {
+            time: "12:30",
+            title: "桃園機場入市區 ＆ 飯店寄放行李（15:00後入住）",
+            transportTag: "機捷直達台北車站轉板南線(藍線)至西門站6號出口行6分鐘 / 3人夾Uber約45–55分鐘",
+            lensTag: "BASE CAMP // 台北市萬華區昆明街46號",
+            foodTag: "西門町快食午餐（乾身麵食 / 簡餐）",
+            desc: "抵台後前往「旅居文旅西門驛站昆明館」大堂寄放大型行李（正式入住時間為 15:00 後），輕裝出門喺西門町快速解決午餐。",
+            rainBackup: "若落機時雨勢較大，強烈建議三個人直接於桃園機場夾份叫 Uber 直達昆明街 46 號門口，避免搬 20kg 喼轉線淋濕器材。",
+            mapQuery: "旅居文旅西門驛站昆明館"
+          },
+          {
+            time: "14:00",
+            title: "西門町・西門紅樓暖身街拍 ＆ 15:00後正式 Check-in",
+            transportTag: "昆明館步行約 5 分鐘至西門紅樓",
+            lensTag: "35mm / 50mm 八角紅磚建築線條 · 騎樓縱深與濕地反光",
+            foodTag: null,
+            desc: "圍繞西門紅樓捕捉八角紅磚立面幾何、行人過路剪影與招牌層次；15:00 後返昆明館辦理正式 Check-in、安頓行李並檢查器材。",
+            rainBackup: "轉入西門町有蓋騎樓商圈（漢中街、武昌街一帶）利用縱深構圖影路人撐傘，或轉往誠品生活西門店室內避雨。",
+            mapQuery: "西門紅樓"
+          },
+          {
+            time: "16:00",
+            title: "大稻埕：迪化街百年騎樓 ＋ 大稻埕碼頭藍調",
+            transportTag: "西門站搭松山新店線(綠線)1站至北門站(2/3號出口)步行5分鐘",
+            lensTag: "中長焦壓縮百年長騎樓 · 17:00 日落前後大稻埕碼頭河岸與台北橋車軌藍調",
+            foodTag: null,
+            desc: "先沿迪化街拍攝巴洛克與閩南紅磚長騎樓（天然遮雨長廊）及老字號招牌；約 17:00 日落前後行出大稻埕碼頭，影淡水河面貨櫃市集燈飾與台北橋車軌藍調。",
+            rainBackup: "迪化街兩側相連「亭仔腳」百年騎樓全程有蓋遮雨，微雨至陣雨均無須撐傘即可從容構圖。",
+            mapQuery: "迪化街"
+          },
+          {
+            time: "18:30",
+            title: "寧夏夜市晚餐（一晚一夜市 Day 1）",
+            transportTag: "由迪化街步行約 8–10 分鐘直達 · 回程由雙連站/中山站搭捷運返西門",
+            lensTag: "大光圈定焦 · 攤檔暖光與煙火氣",
+            foodTag: "記得走蔥、走蒜、走香菜、走辣",
+            desc: "第一晚先攻離西門最近嘅寧夏夜市，簡單補給蚵仔煎、炸芋丸、豆花等小食，食完搭捷運輕鬆返昆明館休息。",
+            rainBackup: "優先揀有騎樓遮蔽或室內座位嘅攤檔；若遇大雨可即時轉去中山站地下街或周邊商場食肆。",
+            mapQuery: "寧夏夜市"
+          }
+        ]
+      },
+      2: {
+        date: "12月16日 (星期三)",
+        title: "中正紀念堂 ＋ 101／四四南村 ＋ Apple A13 ＋ 青花驕 ＆ 饒河街",
+        subtitle: "重點：對稱幾何、長焦壓縮 101、A13 曲面玻璃藍調、信義 A11 火鍋",
+        weatherNote: "預報 21–26°C · 60% 微雨機率（全日最暖，黃昏信義區藍調重頭戲）",
+        events: [
+          {
+            time: "09:30",
+            title: "中正紀念堂建築幾何",
+            transportTag: "西門站搭松山新店線(綠線)2站直達中正紀念堂站(5號出口)",
+            lensTag: "廣角對稱幾何 ＆ 長焦壓縮 · 自由廣場牌樓・兩廳院・主體白牆藍瓦",
+            foodTag: null,
+            desc: "一早人流較少，集中拍攝自由廣場牌樓、兩廳院紅柱迴廊對稱線條，以及主體白牆藍瓦階梯嘅建築比例。",
+            rainBackup: "兩廳院擁有極寬闊嘅有蓋紅柱迴廊（非常適合拍縱深人像與建築線條），亦可進入中正紀念堂主體一樓室內展廳避雨。",
+            mapQuery: "中正紀念堂"
+          },
+          {
+            time: "13:30",
+            title: "台北 101 ＋ 四四南村前景框景",
+            transportTag: "中正紀念堂站搭淡水信義線(紅線)直達台北101/世貿站(2號出口)",
+            lensTag: "眷村屋簷/窗框前景框住101 · 周邊街口長焦壓縮車流與行人",
+            foodTag: "信義區商場輕食或咖啡補給",
+            desc: "先於四四南村利用低矮眷村屋簷、老木窗與草坡作前景襯托後方台北 101；之後沿松智路及周邊街口搵長焦視角壓縮摩天大樓與行人車流。",
+            rainBackup: "可即時轉入台北 101 購物中心或利用信義區二樓有蓋空中連通道（空橋）高角度拍攝濕地反光與車流。",
+            mapQuery: "四四南村"
+          },
+          {
+            time: "16:45",
+            title: "Apple 信義 A13 獨棟玻璃建築藍調",
+            transportTag: "沿信義區二樓有蓋空橋步行約 6–8 分鐘至遠百信義 A13 前廣場（松壽路13號）",
+            lensTag: "Foster + Partners 無柱曲面玻璃盒 · 藍調暖黃室內燈光與戶外水池倒影",
+            foodTag: null,
+            desc: "趁日落轉入藍調時段，於戶外水池位拍攝 Apple 信義 A13 獨棟曲面玻璃幕牆、室內暖黃燈光倒影及後方台北 101 同框；亦可落 B1 參觀標誌性 13 級雲石樓梯。",
+            rainBackup: "店內及地下 B1 直接打通連接遠百信義 A13 商場，落雨可隨時入室內試機避雨，完全唔會濕身。",
+            mapQuery: "Apple 信義 A13"
+          },
+          {
+            time: "18:00",
+            title: "青花驕麻辣鍋・信義新天地 A11 店（暫訂晚餐）",
+            transportTag: "由 Apple A13 步行 2 分鐘過隔離新光三越 A11 5 樓",
+            lensTag: "DINNER // 建議提前於 inline 線上訂位（可刷卡 / Apple Pay）",
+            foodTag: "單點/三人套餐制（非放題）· 鴛鴦鍋（青花椒麻辣＋唔辣驕香松露菌菇鍋）",
+            desc: "喺商場冷氣環境坐低休息食火鍋。注意青花驕屬單點／三人套餐制（非任食放題），建議叫鴛鴦鍋兼顧朋友食辣同你食唔辣松露菌菇鍋，食到八成飽留肚行夜市。",
+            rainBackup: "全程經信義區二樓有蓋空橋或商場室內連通，暴雨亦零淋雨風險。",
+            mapQuery: "青花驕 台北信義新天地A11店"
+          },
+          {
+            time: "20:00",
+            title: "饒河街觀光夜市（一晚一夜市 Day 2）",
+            transportTag: "信義區搭 Uber（約10–12分鐘）或板南線轉松山新店線至松山站(5號出口即達)",
+            lensTag: "夜市牌樓與慈祐宮燈火 · 街頭人潮動感",
+            foodTag: "行街消化＋甜品/飲品小食（走蔥蒜香菜辣）",
+            desc: "食完青花驕順路向東去松山站饒河街夜市，散步影相兼買少少夜市小食與飲品作消夜。",
+            rainBackup: "夜市牌樓兩側設有部分騎樓遮蔽；若遇大雨可直接轉入松山車站 CITYLINK 商場休息並搭捷運返西門。",
+            mapQuery: "饒河街觀光夜市"
+          }
+        ]
+      },
+      3: {
+        date: "12月17日 (星期四)",
+        title: "華山 1914 ＋ 赤峰街巷弄光影 ＋ 士林夜市",
+        subtitle: "重點：舊廠房工業線條、窄巷鐵窗花散景、士林霓虹與地下美食街",
+        weatherNote: "預報 20–23°C · 75% 微雨機率（士林夜市備有大型地下美食街避雨）",
+        events: [
+          {
+            time: "10:00",
+            title: "華山 1914 文化創意產業園區",
+            transportTag: "西門站搭板南線(藍線)2站至忠孝新生站(1號出口)步行約3分鐘",
+            lensTag: "24-70mm / 50mm 紅磚舊廠房・斑駁牆身・金屬結構與工業風線條",
+            foodTag: "園區周邊簡餐或咖啡店輕食",
+            desc: "拍攝日治時期酒廠紅磚倉庫、外露鋼架結構、攀牆植物與拱門光影層次，陰天散射光令紅磚質感更濃郁。",
+            rainBackup: "園區擁有多條有蓋紅磚長廊、拱門通道及室內文創展館／選物店，微雨至中雨均可從容拍攝。",
+            mapQuery: "華山1914文化創意產業園區"
+          },
+          {
+            time: "14:00",
+            title: "赤峰街巷弄光影街拍",
+            transportTag: "忠孝新生站轉捷運至中山站(4/5號出口)步行即達",
+            lensTag: "50mm / 85mm 大光圈柔和散景 · 老公寓立面・窄巷透視・復古鐵窗花",
+            foodTag: "赤峰街日式定食或文青咖啡店下午茶",
+            desc: "穿梭赤峰街窄巷，捕捉老公寓立面、復古招牌、鐵窗花細節與電線交錯嘅台北生活感，適合拍出帶柔和空氣感與散景嘅街拍。",
+            rainBackup: "雨勢轉大時可即時轉入「中山站心中山線形公園地下書街」或周邊有蓋騎樓咖啡店休息。",
+            mapQuery: "赤峰街"
+          },
+          {
+            time: "18:00",
+            title: "士林夜市夜色與晚餐（一晚一夜市 Day 3）",
+            transportTag: "中山站搭淡水信義線(紅線)直達劍潭站(1號出口)",
+            lensTag: "快門 1/60s–1/125s · 霓虹燈牌・攤檔燈光與人潮動感",
+            foodTag: "記得走蔥、走蒜、走香菜、走辣",
+            desc: "一程紅線直達劍潭站，拍攝士林夜市密集霓虹招牌、攤檔蒸氣與人潮動感，解決第三晚夜市晚餐。",
+            rainBackup: "士林夜市設有大型「士林市場地下美食街」及大東路有蓋遮棚區，就算落大雨都完全唔怕淋濕。",
+            mapQuery: "士林夜市"
+          }
+        ]
+      },
+      4: {
+        date: "12月18日 (星期五)",
+        title: "11:00前退房寄行李 ＋ 補拍執相買手信 ＋ 深宵機返港",
+        subtitle: "重點：輕裝補拍遺珠、採購伴手禮、20:00 返昆明館拎喼去桃園機場",
+        weatherNote: "預報 20–23°C · 彈性收尾日（退房後無須孭重行李周圍走）",
+        events: [
+          {
+            time: "10:30",
+            title: "11:00 前辦理 Check-out 並寄放行李",
+            transportTag: "旅居文旅西門驛站昆明館大堂（台北市萬華區昆明街46號）",
+            lensTag: "LIGHTWEIGHT // 輕裝上陣",
+            foodTag: null,
+            desc: "執齊所有戰利品與攝影器材，確保 11:00 前辦理退房並將 20kg 大型行李寄放於昆明館大堂，輕鬆出門。",
+            rainBackup: "大件行李安全存放在酒店大堂，只需隨身攜帶相機袋與輕便摺傘。",
+            mapQuery: "旅居文旅西門驛站昆明館"
+          },
+          {
+            time: "12:00",
+            title: "補拍執相 ＋ 採購伴手禮",
+            transportTag: "西門町 / 台北車站 / 中山商圈自由活動",
+            lensTag: "補拍前三日遺珠街角 · 咖啡店過相修圖",
+            foodTag: "鳳梨酥、蛋捲、牛軋糖（可優先刷卡/Apple Pay留現金應急；嚴禁肉類製品！）",
+            desc: "視乎前幾日天氣與進度補拍街景，搵間舒服咖啡店過相修圖，並買齊鳳梨酥、蛋捲、牛軋糖等伴手禮。",
+            rainBackup: "可集中於台北車站微風廣場、京站時尚廣場或西門町有蓋商圈一站式室內買齊伴手禮。",
+            mapQuery: "台北車站"
+          },
+          {
+            time: "18:00",
+            title: "晚餐 ＋ 20:00 返昆明館領取行李前往桃園機場 (HB729)",
+            transportTag: "20:00 昆明館拎行李 → 台北車站搭機場捷運或 3 人夾 Uber 直達桃園機場第一航廈",
+            lensTag: "RETURN // GBA HB729 深宵機返港",
+            foodTag: "檢查尿袋及相機備用電池必須跟身手提上機",
+            desc: "18:00 食完返港前最後一餐正式晚餐，約 20:00 準時返抵旅居文旅昆明館拎取寄放行李，前往桃園機場第一航廈辦理 HB729 登機及寄艙手續。",
+            rainBackup: "夜晚攜帶 20kg 寄艙行李與戰利品，強烈建議三人直接叫 Uber 由昆明街 46 號直達桃園機場第一航廈落客區。",
+            mapQuery: "桃園國際機場第一航廈"
+          }
+        ]
+      }
+    };
+
+    // --- DATA: PRE-DEPARTURE CHECKLIST ---
+    const defaultChecklist = [
+      { id: 'c1', text: 'Allianz 金級保單 PDF（已儲存離線檔案於手機）', tag: '保險憑證' },
+      { id: 'c2', text: '已用 A4 白紙列印並「親筆簽名」之入台證（提醒 3 人帶齊）', tag: '入境證件' },
+      { id: 'c3', text: '護照（須有 3 個月以上效期）及香港身份證 HKID', tag: '入境證件' },
+      { id: 'c4', text: '台灣 eSIM 啟用設定確認（抵台落機即開漫遊）', tag: '網絡通訊' },
+      { id: 'c5', text: '兩腳扁頭 Type A 轉插 ＋ 相機 / 手機充電線', tag: '電子配件' },
+      { id: 'c6', text: '尿袋（行動電源）及相機備用電池（必須隨身手提上機，嚴禁寄艙）', tag: '航空安全' },
+      { id: 'c7', text: '全片幅鏡頭超細纖維拭鏡布與相機防雨套（應對 60–75% 微雨）', tag: '攝影裝備' },
+      { id: 'c8', text: '台幣散銀專用小袋（分開 NT$50 / NT$10 硬幣免與港幣混淆）', tag: '現鈔管理' }
+    ];
+
+    // --- STATE ---
+    let currentDay = 1;
+    let weatherMode = 'normal'; // 'normal' | 'rain'
+    const DEFAULT_RATE_TWD_HKD = 0.2369;
+    let rateTwdHkd = parseFloat(localStorage.getItem('tpe2026_rate_twd_hkd'));
+    if (isNaN(rateTwdHkd) || rateTwdHkd <= 0) {
+      rateTwdHkd = DEFAULT_RATE_TWD_HKD;
+    }
+
+    let initialCashTwd = parseFloat(localStorage.getItem('tpe2026_initial_cash'));
+    if (isNaN(initialCashTwd) || initialCashTwd < 0) {
+      initialCashTwd = 4500;
+    }
+
+    let expenses = JSON.parse(localStorage.getItem('tpe2026_expenses') || '[]');
+    let checkedItems = JSON.parse(localStorage.getItem('tpe2026_checklist') || '{}');
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('custom-rate-input').value = rateTwdHkd;
+      document.getElementById('custom-initial-input').value = initialCashTwd;
+      syncRateDisplays();
+      renderDay(1);
+      renderCashTracker();
+      renderChecklist();
+    });
+
+    function syncRateDisplays() {
+      const rateStr = rateTwdHkd.toString();
+      document.getElementById('header-rate-display').textContent = rateStr;
+      document.getElementById('rate-badge-display').textContent = `1 TWD = ${rateStr} HKD`;
+      document.getElementById('formula-forward-label').textContent = `港幣約值 (HKD) · 台幣 × ${rateStr}`;
+      document.getElementById('formula-reverse-label').textContent = `反向換算：港幣 (HKD) ÷ ${rateStr} → 台幣 (TWD)`;
+    }
+
+    function updateCustomRate() {
+      const val = parseFloat(document.getElementById('custom-rate-input').value);
+      if (isNaN(val) || val <= 0) {
+        showToast('請輸入有效匯率數值');
+        return;
+      }
+      rateTwdHkd = val;
+      localStorage.setItem('tpe2026_rate_twd_hkd', rateTwdHkd.toString());
+      syncRateDisplays();
+      convertFromTWD();
+      convertFromHKD();
+      renderCashTracker();
+      showToast(`已套用自訂匯率：${rateTwdHkd}`);
+    }
+
+    function resetCustomRate() {
+      rateTwdHkd = DEFAULT_RATE_TWD_HKD;
+      document.getElementById('custom-rate-input').value = rateTwdHkd;
+      localStorage.setItem('tpe2026_rate_twd_hkd', rateTwdHkd.toString());
+      syncRateDisplays();
+      convertFromTWD();
+      convertFromHKD();
+      renderCashTracker();
+      showToast(`已重設匯率為 ${DEFAULT_RATE_TWD_HKD}`);
+    }
+
+    // --- NAVIGATION ---
+    function switchMainTab(tabName) {
+      ['itinerary', 'currency', 'prep'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-${t}`);
+        btn.classList.remove('bg-zinc-900', 'text-white');
+        btn.classList.add('text-zinc-400');
+        btn.querySelector('svg').classList.remove('text-leica-red');
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.add('bg-zinc-900', 'text-white');
+      activeBtn.classList.remove('text-zinc-400');
+      activeBtn.querySelector('svg').classList.add('text-leica-red');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- WEATHER MODE ---
+    function setWeatherMode(mode) {
+      weatherMode = mode;
+      const btnNormal = document.getElementById('btn-weather-normal');
+      const btnRain = document.getElementById('btn-weather-rain');
+      const statusLabel = document.getElementById('weather-status-label');
+
+      if (mode === 'normal') {
+        btnNormal.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-zinc-800 text-white shadow';
+        btnRain.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white flex items-center gap-1';
+        statusLabel.textContent = '微雨／晴天首選路線';
+        statusLabel.className = 'text-xs font-semibold text-zinc-200';
+      } else {
+        btnRain.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-500 text-zinc-950 shadow font-bold flex items-center gap-1';
+        btnNormal.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white';
+        statusLabel.textContent = '☔ 大雨室內／有蓋備案已展開';
+        statusLabel.className = 'text-xs font-semibold text-sky-400';
+      }
+      renderDay(currentDay);
+    }
+
+    // --- DAY RENDERING ---
+    function selectDay(dayNum) {
+      currentDay = dayNum;
+      for (let i = 1; i <= 4; i++) {
+        const tab = document.getElementById(`day-tab-${i}`);
+        if (i === dayNum) {
+          tab.className = 'day-tab py-2.5 rounded-xl text-center transition-all bg-leica-red text-white font-bold shadow';
+        } else {
+          tab.className = 'day-tab py-2.5 rounded-xl text-center transition-all text-zinc-400 hover:text-white font-medium';
+        }
+      }
+      renderDay(dayNum);
+    }
+
+    function renderDay(dayNum) {
+      const data = itineraryData[dayNum];
+      const banner = document.getElementById('day-banner');
+      const container = document.getElementById('timeline-container');
+
+      banner.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs text-leica-red font-bold">${data.date}</span>
+          <span class="text-[11px] font-mono text-zinc-400">DAY 0${dayNum} / 04</span>
+        </div>
+        <h2 class="text-lg font-bold text-white mt-0.5">${data.title}</h2>
+        <p class="text-xs text-zinc-400 mt-0.5">${data.subtitle}</p>
+        <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-300">
+          <span>🌦️</span>
+          <span>${data.weatherNote}</span>
+        </div>
+      `;
+
+      container.innerHTML = data.events.map((ev, idx) => {
+        const isRain = weatherMode === 'rain';
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery + ' 台北')}`;
+
+        return `
+          <article class="bg-leica-card border ${isRain ? 'border-sky-500/40' : 'border-leica-border'} rounded-2xl p-4 shadow-lg transition-all">
+            <!-- Top Row: Time & Map Button -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-amber-400">
+                ${ev.time}
+              </span>
+              <a href="${mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-xs font-semibold text-white transition">
+                <span>Google Maps</span>
+                <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-base font-bold text-white leading-snug">${ev.title}</h3>
+
+            <!-- Transport Info Pill -->
+            ${ev.transportTag ? `
+              <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-zinc-950/90 border border-zinc-800/90 text-[11px] text-zinc-300 flex items-start gap-1.5">
+                <span class="shrink-0">🚇</span>
+                <span class="leading-snug">${ev.transportTag}</span>
+              </div>
+            ` : ''}
+
+            <!-- Photography & Food Badges -->
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-700/80 text-[11px] font-medium text-zinc-200">
+                <span>📷</span>
+                <span>${ev.lensTag}</span>
+              </span>
+              ${ev.foodTag ? `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-[11px] font-medium text-amber-300">
+                  <span>🍜</span>
+                  <span>${ev.foodTag}</span>
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Description -->
+            <p class="text-xs text-zinc-300 leading-relaxed mt-2.5">
+              ${ev.desc}
+            </p>
+
+            <!-- Rain Backup Box (Highlighted & auto-expanded when Rain Mode is active, or toggleable anytime) -->
+            <div class="mt-3 pt-2.5 border-t border-zinc-800/80">
+              <button onclick="toggleRainNote(${dayNum}, ${idx})" class="w-full flex items-center justify-between text-left text-xs font-semibold ${isRain ? 'text-sky-400' : 'text-zinc-400 hover:text-sky-400'} transition">
+                <span class="flex items-center gap-1.5">
+                  <span>☔</span>
+                  <span>${isRain ? '大雨室內／有蓋轉場方案（已啟用）' : '查看大雨／避雨備案'}</span>
+                </span>
+                <svg id="rain-arrow-${dayNum}-${idx}" class="w-4 h-4 transform ${isRain ? 'rotate-180' : ''} transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="rain-box-${dayNum}-${idx}" class="${isRain ? 'block' : 'hidden'} mt-2 p-3 rounded-xl bg-sky-950/40 border border-sky-500/30 text-xs text-sky-100 leading-relaxed">
+                ${ev.rainBackup}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleRainNote(dayNum, idx) {
+      const box = document.getElementById(`rain-box-${dayNum}-${idx}`);
+      const arrow = document.getElementById(`rain-arrow-${dayNum}-${idx}`);
+      box.classList.toggle('hidden');
+      arrow.classList.toggle('rotate-180');
+    }
+
+    // --- CURRENCY CONVERTER ---
+    function setTWD(val) {
+      document.getElementById('twd-input').value = val;
+      convertFromTWD();
+    }
+
+    function convertFromTWD() {
+      const twd = parseFloat(document.getElementById('twd-input').value) || 0;
+      const hkd = twd * rateTwdHkd;
+      document.getElementById('hkd-output').textContent = `HK$ ${hkd.toFixed(1)}`;
+    }
+
+    function convertFromHKD() {
+      const hkd = parseFloat(document.getElementById('hkd-input').value) || 0;
+      const twd = hkd / rateTwdHkd;
+      document.getElementById('twd-reverse-output').textContent = `NT$ ${Math.round(twd).toLocaleString()}`;
+    }
+
+    // --- CASH WALLET TRACKER ---
+    function updateInitialCash() {
+      const inputVal = parseFloat(document.getElementById('custom-initial-input').value);
+      if (isNaN(inputVal) || inputVal < 0) {
+        showToast('請輸入有效台幣金額');
+        return;
+      }
+      initialCashTwd = inputVal;
+      localStorage.setItem('tpe2026_initial_cash', initialCashTwd.toString());
+      renderCashTracker();
+      showToast(`已更新初始現金為 NT$${initialCashTwd.toLocaleString()}`);
+    }
+
+    function addCashExpense() {
+      const noteInput = document.getElementById('expense-note');
+      const amtInput = document.getElementById('expense-amount');
+      const amount = parseFloat(amtInput.value);
+      const note = noteInput.value.trim() || '夜市 / 小店消費';
+
+      if (!amount || amount <= 0) {
+        showToast('請輸入有效台幣金額');
+        return;
+      }
+
+      expenses.unshift({
+        id: Date.now(),
+        note,
+        amount,
+        time: new Date().toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      localStorage.setItem('tpe2026_expenses', JSON.stringify(expenses));
+      noteInput.value = '';
+      amtInput.value = '';
+      renderCashTracker();
+      showToast(`已記錄支出 NT$${amount}`);
+    }
+
+    function deleteExpense(id) {
+      expenses = expenses.filter(e => e.id !== id);
+      localStorage.setItem('tpe2026_expenses', JSON.stringify(expenses));
+      renderCashTracker();
+    }
+
+    function clearExpensesOnly() {
+      expenses = [];
+      localStorage.setItem('tpe2026_expenses', JSON.stringify(expenses));
+      renderCashTracker();
+      showToast(`已清空支出紀錄（餘額恢復 NT$${initialCashTwd.toLocaleString()}）`);
+    }
+
+    function renderCashTracker() {
+      const totalSpent = expenses.reduce((sum, item) => sum + item.amount, 0);
+      const remaining = Math.max(0, initialCashTwd - totalSpent);
+      const remHkd = remaining * rateTwdHkd;
+      const pct = initialCashTwd > 0 ? Math.min(100, Math.max(0, (remaining / initialCashTwd) * 100)) : 0;
+
+      document.getElementById('cash-initial-label').textContent = `CASH WALLET // 初始現鈔 NT$${initialCashTwd.toLocaleString()}`;
+      document.getElementById('cash-remaining-twd').textContent = `NT$ ${remaining.toLocaleString()}`;
+      document.getElementById('cash-remaining-hkd').textContent = `≈ HK$${Math.round(remHkd).toLocaleString()}`;
+      document.getElementById('cash-spent-total').textContent = `NT$ ${totalSpent.toLocaleString()}`;
+
+      const bar = document.getElementById('cash-progress-bar');
+      bar.style.width = `${pct}%`;
+      bar.className = `h-full transition-all duration-300 ${pct < 25 ? 'bg-leica-red' : pct < 50 ? 'bg-amber-400' : 'bg-emerald-500'}`;
+
+      const listEl = document.getElementById('expense-list');
+      if (expenses.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-4 text-xs text-zinc-500 font-mono">尚未有現金支出紀錄（初始 NT$${initialCashTwd.toLocaleString()}）</div>`;
+        return;
+      }
+
+      listEl.innerHTML = expenses.map(item => `
+        <div class="flex items-center justify-between bg-zinc-900/90 border border-zinc-800/80 rounded-xl px-3 py-2 text-xs">
+          <div class="min-w-0 pr-2">
+            <div class="text-zinc-200 font-medium truncate">${item.note}</div>
+            <div class="text-[10px] font-mono text-zinc-500">${item.time} · ≈ HK$${(item.amount * rateTwdHkd).toFixed(1)}</div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-mono font-bold text-rose-400">-NT$${item.amount}</span>
+            <button onclick="deleteExpense(${item.id})" class="text-zinc-500 hover:text-white p-1" title="刪除">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- CHECKLIST ---
+    function toggleChecklistItem(id) {
+      checkedItems[id] = !checkedItems[id];
+      localStorage.setItem('tpe2026_checklist', JSON.stringify(checkedItems));
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      checkedItems = {};
+      localStorage.setItem('tpe2026_checklist', JSON.stringify(checkedItems));
+      renderChecklist();
+      showToast('已重設出發前清單');
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      let doneCount = 0;
+
+      container.innerHTML = defaultChecklist.map(item => {
+        const isDone = !!checkedItems[item.id];
+        if (isDone) doneCount++;
+        return `
+          <label onclick="toggleChecklistItem('${item.id}')" class="flex items-start gap-3 p-3 rounded-xl border ${isDone ? 'bg-zinc-900/40 border-zinc-800/60 opacity-65' : 'bg-zinc-900/90 border-zinc-800'} cursor-pointer active:scale-[0.99] transition select-none">
+            <div class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${isDone ? 'bg-emerald-500 border-emerald-500 text-black' : 'border-zinc-600 bg-zinc-950'}">
+              ${isDone ? '<svg class="w-3.5 h-3.5 font-bold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="inline-block text-[10px] font-mono px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 mb-0.5">${item.tag}</span>
+              <p class="text-xs leading-relaxed ${isDone ? 'line-through text-zinc-500' : 'text-zinc-200 font-medium'}">${item.text}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('checklist-counter').textContent = `${doneCount}/${defaultChecklist.length}`;
+    }
+
+    // --- UTILITIES ---
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('複製失敗，請手動選取');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>

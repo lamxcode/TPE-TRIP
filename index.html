@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台北 4日3夜 攝影行程手冊 v0.38</title>
+  <title>台北 4日3夜 攝影行程手冊 v0.40</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -66,6 +66,15 @@
       font-size: 0.88rem;
     }
     .meta-card strong { color: var(--accent); display: block; margin-bottom: 0.2rem; }
+    .transport-rule {
+      margin-top: 0.75rem;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 10px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.86rem;
+    }
+    .transport-rule strong { color: var(--green); }
     .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
     button, .btn-link {
       background: var(--surface-alt);
@@ -209,7 +218,7 @@
           <h1>台北 4日3夜 攝影行程手冊</h1>
           <p class="note-muted">2026年12月15日（二）至 12月18日（五）｜3人同行｜建築線條・街頭光影・藍調・一晚一夜市</p>
         </div>
-        <span class="badge">v0.38 ・ 2026-12-12</span>
+        <span class="badge">v0.40 ・ 2026-12-12</span>
       </div>
 
       <div class="meta-grid">
@@ -233,6 +242,10 @@
           21:00–21:30 離開酒店往機場｜抵港凌晨 01:55 需預先規劃交通
         </div>
       </div>
+
+      <div class="transport-rule">
+        <strong>全行程交通原則：</strong>盡量避免乘搭 Uber / 的士，除非 3 人總車資比公共交通更平；預設全線以 <strong>台北捷運（MRT）／巴士／步行</strong> 移動。
+      </div>
     </header>
 
     <div class="controls-bar">
@@ -254,16 +267,16 @@
       <button class="tab-btn" onclick="openTab('changelog', this)">更新紀錄</button>
     </div>
 
-    <!-- DAY 1 -->
+    <!-- DAY 1 (FIXED) -->
     <section id="day1" class="panel active">
       <div class="weather-banner">
-        <strong>12月15日（二）天氣預報（12/11 查詢）— 已確認行程：</strong>早晨陣雨，約 21°C / 19°C｜日間降雨機率約 40%、夜間約 20%｜日落約 17:06
+        <strong>12月15日（二）天氣預報 — 已鎖定路線：</strong>早晨陣雨，約 21°C / 19°C｜日間降雨機率約 40%、夜間約 20%｜日落約 17:06
       </div>
 
       <div class="timeline-card">
         <div class="timeline-head">
           <div><span class="time-tag">06:30 – 10:35</span> <span class="stop-title">香港出發 → 抵達桃園機場 <span class="stop-en">HKIA to TPE Terminal 1</span></span></div>
-          <span class="tag-pill tag-ok">HB702・已確認</span>
+          <span class="tag-pill tag-ok">HB702・已鎖定</span>
         </div>
         <ul class="detail-list">
           <li><span class="lbl">集合與登機：</span>06:30–06:45 香港國際機場集合，乘搭大灣區航空 HB702（08:45 起飛 → 10:35 抵達台北桃園機場）。</li>
@@ -386,98 +399,145 @@
           </div>
         </div>
         <ul class="detail-list">
-          <li><span class="lbl">交通路線：</span>由迪化街步行約 8–10 分鐘即達；回程可由雙連站搭紅線返西門站（3個站）或 3 人夾 Uber 返昆明街。</li>
+          <li><span class="lbl">交通路線：</span>由迪化街步行約 8–10 分鐘即達；回程由雙連站搭淡水信義線（紅線）至中正紀念堂站轉綠線返西門站。</li>
           <li><span class="lbl">拍攝與飲食：</span>暖黃燈籠與攤檔蒸氣街拍（35mm / 50mm f/1.8 大光圈）；點餐記得走蔥、走蒜、走香菜及不辣。</li>
         </ul>
       </div>
     </section>
 
-    <!-- DAY 2 -->
+    <!-- DAY 2 (UPDATED v0.40) -->
     <section id="day2" class="panel">
       <div class="weather-banner">
-        <strong>12月16日（三）天氣預報（12/11 查詢）— 已確認行程：</strong>約 24°C / 19°C｜日間降雨約 30%、夜間轉陣雨約 60%｜日落約 17:07<br />
-        <span class="note-muted">註：已取消中正紀念堂、永康街及青花驕麻辣鍋，早上時間更鬆動。</span>
+        <strong>12月16日（三）天氣預報 — 全行程最佳天氣（日間降雨約 20%・日落 17:07）：</strong><br />
+        <span class="note-muted">
+          • <strong>Day 2 隨身裝備：</strong>防滑鞋、薄外套（象山山頂風大，入黑後約 20°C）、飲用水、黃昏防蚊液。<br />
+          • <strong>交通與時間提示：</strong>車程與步行時間為含緩衝之規劃估算（西門 → 中山國中站已核對台北捷運官方數據），當日出發前請再用 Citymapper / Google Maps 覆核即時班次及步行至飛機巷之 20 分鐘路程。
+        </span>
       </div>
 
       <div class="timeline-card">
         <div class="timeline-head">
-          <div><span class="time-tag">10:30 – 13:00</span> <span class="stop-title">早上彈性出發 ＋ 西門／沿線午餐 <span class="stop-en">Flexible Morning & Lunch</span></span></div>
-          <span class="tag-pill">已取消永康街</span>
+          <div><span class="time-tag">09:45 – 10:35</span> <span class="stop-title">離開酒店 → 捷運轉乘及步行至飛機巷 <span class="stop-en">Ximen → Zhongshan Junior High School → Walk 20 min</span></span></div>
+          <span class="tag-pill">MRT + 步行</span>
         </div>
         <ul class="detail-list">
-          <li><span class="lbl">行程安排：</span>取消永康街後無需特登轉車到東門站，可睡晚一點於西門町或信義區沿線輕鬆享用午餐後直接前往台北 101 一帶（避開辣、麻、蔥、蒜、芫荽）。</li>
+          <li><span class="lbl">交通路線：</span>09:45 離開酒店，於西門站搭松山新店線（綠線）至「南京復興站」，轉乘文湖線（棕線）至「中山國中站」（北捷官方車程 15 分鐘、票價 NT$25，未計候車），出站後步行約 20 分鐘前往濱江街 180 巷。</li>
         </ul>
       </div>
 
       <div class="timeline-card">
         <div class="timeline-head">
-          <div><span class="time-tag">13:30 – 15:15</span> <span class="stop-title">四四南村 ＋ 台北 101 周邊 <span class="stop-en">Sisi Nan Village & Taipei 101</span></span></div>
+          <div><span class="time-tag">10:35 – 11:45</span> <span class="stop-title">飛機巷（濱江街180巷） <span class="stop-en">Airplane Alley (Lane 180, Binjiang St)</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">航空攝影</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=濱江街180巷+飛機巷">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">拍攝題材與焦段：</span>松山機場跑道頭正下方近距離拍攝民航客機低空進場降落頭頂（建議 16-35mm 廣角帶跑道圍欄與機腹張力 / 24-70mm 連拍）。</li>
+          <li><span class="lbl">備註：</span>松山機場同時為空軍基地，期間有機會見到軍機起降，但屬隨機出現並不保證。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">11:45 – 12:40</span> <span class="stop-title">步行返中山國中站 → 捷運前往信義區 <span class="stop-en">Zhongshan Junior High School → Daan → Taipei 101</span></span></div>
+          <span class="tag-pill">棕線轉紅線</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>11:45 步行返「中山國中站」，搭文湖線（棕線）至「大安站」，轉乘淡水信義線（紅線）至「台北101／世貿站」。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">12:40 – 13:20</span> <span class="stop-title">信義區午餐 <span class="stop-en">Lunch in Xinyi (Restaurant Unnamed)</span></span></div>
+          <span class="tag-pill">午餐時段</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">用餐安排：</span>於台北 101 購物中心 B1 美食街或信義區周邊商場就近用餐（注意避開辣、麻、蔥、蒜、芫荽）。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">13:30 – 14:50</span> <span class="stop-title">四四南村 ＋ 台北 101 周邊 <span class="stop-en">Sisi Nan Village & Taipei 101 Area</span></span></div>
           <div>
             <span class="tag-pill tag-photo">攝影點</span>
             <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=四四南村">地圖</a>
           </div>
         </div>
         <ul class="detail-list">
-          <li><span class="lbl">交通路線：</span>搭淡水信義線（紅線）至「台北101／世貿站」（2號出口），步行約 4 分鐘至四四南村。</li>
           <li><span class="lbl">拍攝題材與焦段：</span>眷村低矮屋頂、彩色木門與後方高聳台北 101 強烈高低對比（16-35mm 廣角仰拍 / 24-70mm）。</li>
+          <li><span class="lbl">移動提醒：</span><strong>14:50 準時出發</strong>，步行約 17 分鐘前往國父紀念館。</li>
         </ul>
-        <div class="rain-box heavy-only"><strong>大雨備案：</strong>直接轉入台北 101 購物中心室內及信義區二樓有蓋空橋連通道拍攝現代建築幾何。</div>
       </div>
 
       <div class="timeline-card">
         <div class="timeline-head">
-          <div><span class="time-tag">15:25 – 16:30</span> <span class="stop-title">國父紀念館（時間許可） <span class="stop-en">Sun Yat-sen Memorial Hall</span></span></div>
+          <div><span class="time-tag">15:10 – 15:20</span> <span class="stop-title">國父紀念館（僅拍外觀） <span class="stop-en">Sun Yat-sen Memorial Hall (Exterior Photos Only)</span></span></div>
           <div>
-            <span class="tag-pill tag-photo">攝影點</span>
+            <span class="tag-pill tag-warn">15:20準時離開</span>
             <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=國立國父紀念館">地圖</a>
           </div>
         </div>
         <ul class="detail-list">
-          <li><span class="lbl">交通路線：</span>由信義區沿逸仙路／仁愛路步行約 10–12 分鐘抵達。</li>
-          <li><span class="lbl">拍攝題材與焦段：</span>傳統大屋頂飛簷與後方台北 101 同框經典構圖（24-70mm / 70-200mm）。</li>
+          <li><span class="lbl">拍攝題材與時間控制：</span>僅作戶外快拍傳統大屋頂飛簷配後方台北 101 經典同框（24-70mm / 70-200mm）。<strong>15:20 準時離開（切勿拖至 15:30）</strong>，步行約 12 分鐘返「台北101／世貿站」，搭紅線 1 個站至「象山站」，再步行約 10 分鐘至登山口。</li>
         </ul>
-        <div class="rain-box heavy-only"><strong>大雨／彈性備案：</strong>可改往鄰近「松山文創園區（Songshan Cultural and Creative Park）」拍攝舊菸廠拱廊、中庭倒影及誠品生活松菸室內空間。</div>
       </div>
 
-      <div class="timeline-card">
+      <div class="timeline-card light-only">
         <div class="timeline-head">
-          <div><span class="time-tag">16:45 – 17:15</span> <span class="stop-title">Apple 信義 A13（日落藍調） <span class="stop-en">Apple Xinyi A13</span></span></div>
+          <div><span class="time-tag">16:00 – 17:35</span> <span class="stop-title">象山步道日落與藍調 <span class="stop-en">Elephant Mountain Sunset (17:07) & Blue Hour</span></span></div>
           <div>
-            <span class="tag-pill tag-photo">藍調約 17:07</span>
+            <span class="tag-pill tag-warn">施工繞道注意</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=象山步道+靈雲宮">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">施工繞道提示（至 12月20日止）：</span>主石階步道及「攝手平台」目前因施工封閉，<strong>請改由「靈雲宮」側繞道上山並依現場指示牌前行</strong>，上方觀景平台照常開放。</li>
+          <li><span class="lbl">時間節奏：</span><strong>16:00</strong> 抵達登山口 → <strong>16:30</strong> 到達上方觀景平台先拍日間城市景觀 → <strong>17:07</strong> 日落並留守至<strong>藍調時段</strong>拍攝台北 101 亮燈 → <strong>17:35</strong> 開始落山（入黑後石級可能濕滑，務必慢行）。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card heavy-only">
+        <div class="timeline-head">
+          <div><span class="time-tag">16:30 – 18:00</span> <span class="stop-title">【雨天替代方案】Apple 信義 A13 藍調 ＋ 提早逛 A11 <span class="stop-en">Rain Fallback: Apple Xinyi A13 & A11</span></span></div>
+          <span class="tag-pill tag-warn">週三下午有雨啟用</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">雨天調整：</span>若週三下午已經落雨，取消象山行程，改回 <strong>Apple 信義 A13 藍調拍攝</strong>，接住 <strong>17:15–17:55 Pokémon Center TAIPEI</strong>（A11 3/F）及 <strong>18:00 A11 聖誕樹飄雪燈光秀</strong>，之後前往饒河街夜市食晚飯。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card light-only">
+        <div class="timeline-head">
+          <div><span class="time-tag">18:00 – 19:30</span> <span class="stop-title">Pokémon Center TAIPEI ＋ A11 聖誕樹飄雪秀 ＋ Apple 信義 A13 夜景 <span class="stop-en">A11 3/F, 20m Gold Tree & Apple Xinyi A13 Night</span></span></div>
+          <div>
+            <span class="tag-pill">19:00飄雪・A13必去</span>
             <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Apple+信義+A13">地圖</a>
           </div>
         </div>
         <ul class="detail-list">
-          <li><span class="lbl">交通路線：</span>信義區松壽路 13 號（遠百信義 A13 街角獨棟建築）。</li>
-          <li><span class="lbl">拍攝題材與焦段：</span>無柱曲面落地玻璃幕牆、戶外水池倒影與黃昏藍調室內暖光（16-35mm / 24-70mm），亦可入店試機避雨。</li>
+          <li><span class="lbl">18:00 轉場：</span>於「象山站」搭紅線 1 站返「台北101／世貿站」，步行至新光三越信義新天地 A11。</li>
+          <li><span class="lbl">18:20–18:55 Pokémon Center TAIPEI：</span>逛 A11 3 樓（營業至 21:30，12/16 非指定發券日）。</li>
+          <li><span class="lbl">19:00 A11 金色聖誕樹：</span>於 A11 戶外欣賞 20 米金色聖誕樹整點燈光飄雪秀。</li>
+          <li><span class="lbl">19:10–19:30 Apple 信義 A13（必去）：</span>由 A11 步行約 2 分鐘前往松壽路 13 號，拍攝夜晚亮燈之曲面玻璃盒子建築（藍調角色已由象山取代，此段主打夜間玻璃燈光）。</li>
         </ul>
       </div>
 
       <div class="timeline-card">
         <div class="timeline-head">
-          <div><span class="time-tag">17:15 – 17:55</span> <span class="stop-title">Pokemon Center TAIPEI <span class="stop-en">Shin Kong Mitsukoshi Xinyi Place A11 3/F</span></span></div>
+          <div><span class="time-tag">19:35 – 22:05</span> <span class="stop-title">饒河街觀光夜市（正餐＋夜景）→ 捷運返西門酒店 <span class="stop-en">Raohe Night Market Dinner & Direct Green Line to Ximen</span></span></div>
           <div>
-            <span class="tag-pill">室內・A11 3樓</span>
-            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pokemon+Center+TAIPEI+新光三越台北信義新天地A11">地圖</a>
-          </div>
-        </div>
-        <ul class="detail-list">
-          <li><span class="lbl">位置與時間：</span>台北市信義區松壽路11號 新光三越台北信義新天地 A11 3樓。營業時間：週日至週四 11:00–21:30、週五至週六 11:00–22:00。</li>
-          <li><span class="lbl">入場提示：</span>12月官方指定整理券發放日為 4、5、12、13、19、25、26、27 日；12月16日（三）非指定發券日，預計可直接進場，惟人多時現場仍可能啟動人流管制，亦是極佳大雨室內備案點。</li>
-        </ul>
-      </div>
-
-      <div class="timeline-card">
-        <div class="timeline-head">
-          <div><span class="time-tag">18:00 – 21:00</span> <span class="stop-title">晚餐（已取消青花驕）＋ 饒河街觀光夜市 <span class="stop-en">Flexible Dinner & Raohe Street Night Market</span></span></div>
-          <div>
-            <span class="tag-pill">已取消青花驕</span>
+            <span class="tag-pill">Day 2 正餐</span>
             <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=饒河街觀光夜市">地圖</a>
           </div>
         </div>
         <ul class="detail-list">
-          <li><span class="lbl">晚餐安排：</span>原定青花驕已取消，可於信義區百貨（A11/A13/統一時代）或直接前往饒河街夜市解決晚餐（避開辣、麻、蔥、蒜、香菜）。</li>
-          <li><span class="lbl">饒河街夜市交通與拍攝：</span>由信義 A11 搭 Uber（約 10–12 分鐘）或捷運至「松山站」（1/5號出口）；主攻影松山慈祐宮與夜市牌樓燈海（24-70mm / 50mm），完場搭綠線由松山站一程直達西門站。</li>
+          <li><span class="lbl">去程交通：</span><strong>19:35</strong> 步行至「市政府站」搭板南線（藍線）至「忠孝復興站」，轉乘松山新店線（綠線）直達「松山站」，步行即達饒河街夜市。</li>
+          <li><span class="lbl">晚餐與拍攝（20:10–21:30）：</span>因青花驕已取消，此站為<strong>正式晚餐</strong>（無需留肚，盡情食夜市小食但留意避開辣、麻、蔥、蒜、香菜），並拍攝松山慈祐宮與夜市牌樓璀璨燈海。</li>
+          <li><span class="lbl">回程交通：</span><strong>21:30</strong> 於「松山站」搭松山新店線（綠線）一程直達「西門站」，約 <strong>22:05</strong> 返抵酒店休息。</li>
         </ul>
       </div>
     </section>
@@ -485,7 +545,7 @@
     <!-- DAY 3 -->
     <section id="day3" class="panel">
       <div class="weather-banner">
-        <strong>12月17日（四）天氣預報（12/11 查詢）— 暫定路線：</strong>陣雨，約 23°C / 19°C｜降雨機率約 60%（淡水海邊風較大，注意防風防雨）
+        <strong>12月17日（四）天氣預報 — 暫定路線：</strong>陣雨，約 23°C / 19°C｜降雨機率約 60%（淡水海邊風較大，注意防風防雨）
       </div>
 
       <div class="timeline-card">
@@ -521,7 +581,8 @@
     <!-- DAY 4 -->
     <section id="day4" class="panel">
       <div class="weather-banner">
-        <strong>12月18日（五）天氣預報（12/11 查詢）— 暫定路線：</strong>陣雨，約 23°C / 20°C｜日間降雨約 50%、夜間約 40%｜日落約 17:07
+        <strong>12月18日（五）天氣預報 — 彈性收尾日：</strong>陣雨，約 23°C / 20°C｜日間降雨約 50%、夜間約 40%｜日落約 17:07<br />
+        <span class="note-muted">註：象山已改至 Day 2 進行；僅當 Day 2 因雨取消且週五下午天氣轉晴時，才將象山列為後備選項。</span>
       </div>
 
       <div class="timeline-card">
@@ -536,42 +597,27 @@
 
       <div class="timeline-card">
         <div class="timeline-head">
-          <div><span class="time-tag">11:30 – 16:30</span> <span class="stop-title">國立故宮博物院（全室內避雨＋文化攝影） <span class="stop-en">National Palace Museum</span></span></div>
+          <div><span class="time-tag">11:30 – 19:45</span> <span class="stop-title">彈性行程：退房・手信・最後晚餐（含故宮／士林夜市參考） <span class="stop-en">Flexible Day: Souvenirs, Final Dinner & Optional Spots</span></span></div>
           <div>
-            <span class="tag-pill">全室內・週五開放</span>
+            <span class="tag-pill">彈性安排</span>
             <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=國立故宮博物院">地圖</a>
           </div>
         </div>
         <ul class="detail-list">
-          <li><span class="lbl">交通路線：</span>西門站搭捷運至「士林站」（1號出口出站後往前步行約 1 分鐘至中正路公車站），轉乘 <strong>紅 30 / 815 / 棕 20 / 小 18 / 小 19</strong> 巴士約 15 分鐘直達故宮正館（亦可 3 人由士林站夾 Uber 上山）。</li>
-          <li><span class="lbl">開放與拍攝規定：</span>12月18日（五）正館正常開放（09:00–17:00）。雨天可完全於室內觀展及於館內禮品店買文創手信；<strong>館內展廳拍照嚴禁使用閃光燈、補光燈、腳架及自拍棒</strong>。</li>
-          <li><span class="lbl">伴手禮提醒：</span>回程買手信建議選鳳梨酥、蛋捲、牛軋糖等常溫餅食；<strong>切勿購買任何肉類製品（如肉乾、肉鬆蛋捲、含肉火腿酥）</strong>。</li>
+          <li><span class="lbl">彈性安排：</span>本日維持寬鬆彈性，可按體力與天氣安排買手信及最後晚餐（如需室內文化＋夜市亦可參考搭巴士往<strong>國立故宮博物院</strong>及<strong>士林夜市</strong>，館內拍照嚴禁閃光燈、腳架及自拍棒）。</li>
+          <li><span class="lbl">象山後備提示：</span>若 Day 2 象山因雨取消且今日下午放晴，可改為下午補上象山日落藍調（17:07 日落），否則今日不排象山。</li>
+          <li><span class="lbl">伴手禮提醒：</span>建議買鳳梨酥、蛋捲、牛軋糖等常溫餅食；<strong>切勿購買任何肉類製品（如肉乾、肉鬆蛋捲、含肉火腿酥）</strong>。</li>
         </ul>
       </div>
 
       <div class="timeline-card">
         <div class="timeline-head">
-          <div><span class="time-tag">17:00 – 19:45</span> <span class="stop-title">士林夜市晚餐 <span class="stop-en">Shilin Night Market</span></span></div>
-          <div>
-            <span class="tag-pill">Day 4 夜市</span>
-            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=士林夜市">地圖</a>
-          </div>
-        </div>
-        <ul class="detail-list">
-          <li><span class="lbl">交通路線：</span>由故宮乘搭紅 30 / 815 等巴士落山約 10–15 分鐘即達「劍潭站／士林夜市」；食完搭淡水信義線（紅線）一程直達西門站（車程約 15–20 分鐘）。</li>
-          <li><span class="lbl">拍攝與飲食：</span>戲院霓虹燈牌與慈諴宮廟口夜景（35mm / 50mm）；點餐避開辣與蔥蒜香菜。</li>
-        </ul>
-        <div class="rain-box heavy-only"><strong>大雨備案：</strong>直接落士林市場「地下美食街」室內用餐，完全免淋雨。</div>
-      </div>
-
-      <div class="timeline-card">
-        <div class="timeline-head">
-          <div><span class="time-tag">20:15 – 21:30</span> <span class="stop-title">返酒店拎行李往桃園機場 <span class="stop-en">Collect Luggage & Transfer to TPE T1</span></span></div>
+          <div><span class="time-tag">20:15 – 21:30</span> <span class="stop-title">返酒店拎行李往桃園機場 <span class="stop-en">Collect Luggage & Airport MRT to TPE T1</span></span></div>
           <span class="tag-pill">21:00–21:30出發</span>
         </div>
         <ul class="detail-list">
           <li><span class="lbl">離開酒店時間：</span>約 20:15–20:30 返抵「旅居文旅西門驛站昆明館」領取寄放行李並整理隨身物品，於 <strong>21:00 – 21:30</strong> 出發往桃園機場第一航廈（目標約 <strong>22:00</strong> 抵達）。</li>
-          <li><span class="lbl">行李與車輛提醒：</span>3 人連同三個 20 kg 大型行李箱未必放得落普通房車 Uber，建議叫 <strong>Uber XL / 大型車</strong>，或步行至北門／台北車站乘搭<strong>桃園機場捷運</strong>。</li>
+          <li><span class="lbl">公共交通接駁：</span>步行至「北門站」搭綠線 1 站至「台北車站」，轉乘<strong>桃園機場捷運直達車</strong>前往第一航廈（依全行程公共交通優先原則）。</li>
         </ul>
       </div>
 
@@ -610,7 +656,7 @@
         <div class="card">
           <h3>新增消費紀錄（三人分攤）</h3>
           <div class="form-row">
-            <input type="text" id="expTitle" placeholder="項目（例如：寧夏夜市小食）" style="flex: 1;" />
+            <input type="text" id="expTitle" placeholder="項目（例如：饒河街夜市小食）" style="flex: 1;" />
             <input type="number" id="expAmt" placeholder="金額 (NT$)" style="width: 120px;" />
           </div>
           <div class="form-row">
@@ -665,26 +711,24 @@
       <div class="card">
         <h3>版本更新紀錄 (Changelog)</h3>
         <div style="margin-bottom: 1rem;">
+          <strong>v0.40 — 2026年12月12日</strong>
+          <ul class="detail-list" style="margin-top:0.35rem;">
+            <li>• Day 2 保留 Apple 信義 A13 於夜晚時段（19:10–19:30，由 A11 步行約 2 分鐘），改為拍攝夜晚亮燈玻璃盒子建築，僅將「藍調」角色交由象山取代。</li>
+            <li>• 更新 Day 2 夜晚往返饒河街夜市時間：19:35 乘捷運轉車前往，20:10–21:30 饒河街夜市正餐＋夜景，21:30 搭綠線直達西門，約 22:05 返抵酒店。</li>
+            <li>• 維持 Day 1 鎖定不變、全行程公共交通優先原則、Day 2 雨天備案及 Day 4 後備提示。</li>
+          </ul>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>v0.39 — 2026年12月12日</strong>
+          <ul class="detail-list" style="margin-top:0.35rem;">
+            <li>• 新增全行程交通原則、Day 2 飛機巷＋四四南村／101＋國父紀念館外觀（15:20 準時離開）＋象山施工繞道至開放觀景平台拍 17:07 日落藍調＋A11 Pokémon Center 及 19:00 金色聖誕樹飄雪秀。</li>
+            <li>• 加入 Day 2 裝備清單（防滑鞋、薄外套、飲用水、黃昏防蚊液）及交通時間需用 Citymapper / Google Maps 覆核提示。</li>
+          </ul>
+        </div>
+        <div style="margin-bottom: 1rem;">
           <strong>v0.38 — 2026年12月12日</strong>
           <ul class="detail-list" style="margin-top:0.35rem;">
-            <li>• Day 1 與 Day 2 標註為已確認；正式取消 Day 2 永康街及青花驕麻辣鍋，改為早上彈性出發＋下午信義區與 Pokemon Center TAIPEI＋彈性晚餐／饒河街夜市。</li>
-            <li>• Day 3 暫定日間前往淡水（老街、紅毛城、真理大學、小白宮），晚上返西門町食已確認之「肉次方 燒肉放題（台北峨眉店）」。</li>
-            <li>• Day 4 暫定 11:00 退房寄放行李後前往國立故宮博物院（全室內避雨）＋士林夜市晚餐，約 20:30 返酒店拎行李往桃園機場搭 HB729。</li>
-          </ul>
-        </div>
-        <div style="margin-bottom: 1rem;">
-          <strong>v0.34 — 2026年12月12日</strong>
-          <ul class="detail-list" style="margin-top:0.35rem;">
-            <li>• 更新 Day 1 完整動線：HKIA 集合 → 桃園機捷 → 北門站 → 酒店寄放行李 → 西門町午餐 → 西門紅樓 → 總統府 → 二二八和平公園 → 自由廣場 → 15:35 返酒店正式 Check-in → 大稻埕（迪化街百年騎樓＋碼頭藍調）→ 寧夏夜市。</li>
-            <li>• 取消原定 Day 2 早上中正紀念堂行程。</li>
-          </ul>
-        </div>
-        <div style="margin-bottom: 1rem;">
-          <strong>v0.32 — 2026年12月11日</strong>
-          <ul class="detail-list" style="margin-top:0.35rem;">
-            <li>• Day 2 新增 17:15 Pokemon Center TAIPEI（新光三越信義新天地 A11 3/F），銜接 16:45 Apple 信義 A13。</li>
-            <li>• 修正去程 HB702（10:35 抵 TPE）及回程 HB729 官方時間（23:55 TPE T1 → 01:55 HKG T1），離開酒店改為 21:00–21:30。</li>
-            <li>• 更新 12/11 查詢之四日天氣預報及日落時間。</li>
+            <li>• 正式取消永康街及青花驕麻辣鍋；Day 3 確認晚上西門町「肉次方 燒肉放題（台北峨眉店）」。</li>
           </ul>
         </div>
       </div>
@@ -692,7 +736,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'tpe_trip_v038_state';
+    const STORAGE_KEY = 'tpe_trip_v040_state';
     const DEFAULT_ITEMS = [
       '香港身份證（HKID）及有效特區護照',
       '已列印並親筆簽名之 A4 入台證（台灣入出境許可證）',
@@ -701,9 +745,9 @@
       '相機機身、鏡頭（廣角／標準／長焦）及已格式化記憶卡',
       '相機備用電池（必須放手提隨身行李）',
       '行動電源 / 尿袋（必須放手提隨身行李，不可寄艙）',
-      '防水鞋／防滑鞋、折疊雨傘及鏡頭拭鏡布',
-      '台灣悠遊卡（EasyCard）',
-      '台灣 eSIM / 漫遊數據設定確認'
+      '防滑鞋／抓地力佳運動鞋、折疊雨傘及鏡頭拭鏡布',
+      '薄外套（象山山頂風大，入黑後約 20°C）及防蚊液',
+      '台灣悠遊卡（EasyCard）及 eSIM / 漫遊數據確認'
     ];
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {

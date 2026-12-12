@@ -162,3 +162,686 @@
     .rain-box strong { color: var(--purple); }
     .heavy-only { display: none; }
     body.heavy-rain .heavy-only { display: block; }
+    body.heavy-rain .light-only { opacity: 0.65; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--accent); }
+    input, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.9rem;
+    }
+    .form-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.6rem; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 0.5rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.4rem; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      font-size: 0.92rem;
+    }
+    .checklist-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+    .note-muted { color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>台北 4日3夜 攝影行程手冊</h1>
+          <p class="note-muted">2026年12月15日（二）至 12月18日（五）｜3人同行｜建築線條・街頭光影・藍調・一晚一夜市</p>
+        </div>
+        <span class="badge">v0.38 ・ 2026-12-12</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>住宿資訊（旅居文旅西門驛站昆明館）</strong>
+          台北市萬華區昆明街46號<br />
+          入住：12/15 15:00後 ｜ 退房：12/18 11:00前
+          <div class="btn-row">
+            <button onclick="copyAddr()">複製中文地址</button>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=旅居文旅西門驛站昆明館+台北市萬華區昆明街46號">開啟地圖</a>
+          </div>
+        </div>
+        <div class="meta-card">
+          <strong>去程航班｜12月15日（二）</strong>
+          大灣區航空 HB702｜HKG 08:45 → TPE 10:35<br />
+          06:30–06:45 HKIA 集合｜20kg 寄艙（尿袋及相機備用電隨身）
+        </div>
+        <div class="meta-card">
+          <strong>回程航班｜12月18日（五）</strong>
+          大灣區航空 HB729｜TPE T1 23:55 → HKG T1 01:55 (+1)<br />
+          21:00–21:30 離開酒店往機場｜抵港凌晨 01:55 需預先規劃交通
+        </div>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div>
+        <span class="note-muted">天氣路線模式（每部機獨立儲存）：</span>
+        <button id="btnLight" class="active" onclick="setWeatherMode('light')">微雨／晴天首選路線</button>
+        <button id="btnHeavy" onclick="setWeatherMode('heavy')">大雨室內／騎樓備案</button>
+      </div>
+      <div class="note-muted" id="copyStatus"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('day1', this)">Day 1 (12/15 二)</button>
+      <button class="tab-btn" onclick="openTab('day2', this)">Day 2 (12/16 三)</button>
+      <button class="tab-btn" onclick="openTab('day3', this)">Day 3 (12/17 四)</button>
+      <button class="tab-btn" onclick="openTab('day4', this)">Day 4 (12/18 五)</button>
+      <button class="tab-btn" onclick="openTab('expenses', this)">現金與分帳</button>
+      <button class="tab-btn" onclick="openTab('checklist', this)">出發前 Checklist</button>
+      <button class="tab-btn" onclick="openTab('changelog', this)">更新紀錄</button>
+    </div>
+
+    <!-- DAY 1 -->
+    <section id="day1" class="panel active">
+      <div class="weather-banner">
+        <strong>12月15日（二）天氣預報（12/11 查詢）— 已確認行程：</strong>早晨陣雨，約 21°C / 19°C｜日間降雨機率約 40%、夜間約 20%｜日落約 17:06
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">06:30 – 10:35</span> <span class="stop-title">香港出發 → 抵達桃園機場 <span class="stop-en">HKIA to TPE Terminal 1</span></span></div>
+          <span class="tag-pill tag-ok">HB702・已確認</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">集合與登機：</span>06:30–06:45 香港國際機場集合，乘搭大灣區航空 HB702（08:45 起飛 → 10:35 抵達台北桃園機場）。</li>
+          <li><span class="lbl">行李提醒：</span>每人 20 kg 寄艙行李；行動電源（尿袋）及相機備用電池必須放手提隨身行李。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">10:35 – 12:15</span> <span class="stop-title">桃園機場 → 北門站 → 酒店寄放行李 <span class="stop-en">TPE → Beimen → Hub Hotel Ximen Kunming</span></span></div>
+          <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=旅居文旅西門驛站昆明館">地圖</a>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>入境及領取行李後，乘桃園機場捷運直達「台北車站」，轉乘松山新店線（綠線）1 個站至「北門站」（2號出口），沿洛陽街／昆明街步行約 6–8 分鐘至酒店大堂寄放行李。</li>
+          <li><span class="lbl">拍攝題材：</span>出站可順道快拍「承恩門（北門）」紅磚城門與現代高樓對比（建議 24-70mm）。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">12:15 – 13:15</span> <span class="stop-title">西門町午餐 <span class="stop-en">Ximending Lunch</span></span></div>
+          <span class="tag-pill">飲食避雷</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">飲食備註：</span>輕裝於西門町商圈用餐；注意避開辣、麻、蔥、蒜、芫荽（香菜），可選清湯／骨湯麵類、日式丼飯或白飯配日式咖哩。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">13:15 – 13:45</span> <span class="stop-title">西門紅樓 <span class="stop-en">The Red House</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">攝影點</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=西門紅樓">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>西門町步行約 3 分鐘（捷運西門站 1 號出口旁）。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>紅磚八角樓幾何立面、十字樓拱窗線條與廣場人流（建議 16-35mm 廣角建築／50mm 局部細節）。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨備案：</strong>直接進入紅樓八角樓及十字樓室內文創選物展區避雨拍攝建築木結構。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">13:55 – 14:25</span> <span class="stop-title">總統府 <span class="stop-en">Office of the President</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">攝影點</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=中華民國總統府">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>由西門紅樓沿衡陽路／重慶南路步行約 8–10 分鐘。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>辰野式紅白相間巴洛克磚造立面與中央高塔對稱構圖（建議 24-70mm / 70-200mm 壓縮立面細節）。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨備案：</strong>沿衡陽路、博愛路百年有蓋騎樓拍攝街景與老建築立面，避免淋雨。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">14:25 – 14:50</span> <span class="stop-title">二二八和平公園 <span class="stop-en">228 Peace Memorial Park</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">攝影點</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=二二八和平公園">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>緊鄰總統府，過馬路即達。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>古典中式涼亭、樹影光斑與園內「國立臺灣博物館」希臘式多立克石柱廊（建議 35mm / 50mm）。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨備案：</strong>進入「國立臺灣博物館」（週二正常開放）拍攝古典圓頂大廳與彩繪玻璃。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">14:55 – 15:25</span> <span class="stop-title">自由廣場 <span class="stop-en">Liberty Square</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">攝影點</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=自由廣場">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>由公園路／中山南路步行約 8 分鐘抵達。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>白色巨型牌樓框景、國家戲劇院與國家音樂廳傳統宮殿屋頂線條與對稱幾何（建議 16-35mm / 70-200mm）。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨備案：</strong>轉入兩廳院（國家戲劇院／音樂廳）一樓有蓋紅柱迴廊拍攝縱深透視。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">15:35 – 16:15</span> <span class="stop-title">返酒店正式 Check-in <span class="stop-en">Hotel Check-in (After 15:00)</span></span></div>
+          <span class="tag-pill">15:00後入住</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>由中正紀念堂站搭松山新店線（綠線）2 個站返西門站，步行返「旅居文旅西門驛站昆明館」取房、安置 20 kg 行李及為相機充電。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">16:20 – 17:50</span> <span class="stop-title">大稻埕（迪化街百年騎樓 ＋ 大稻埕碼頭藍調） <span class="stop-en">Dadaocheng, Dihua Street & Pier Blue Hour</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">藍調約 17:06</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=大稻埕碼頭">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>西門站搭綠線 1 個站至「北門站」（2號出口），步行約 5 分鐘入迪化街南段，再穿過水門至大稻埕碼頭（延平河濱公園）。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>迪化街巴洛克與閩南紅磚騎樓縱深（35mm / 50mm）；17:06 日落前後於碼頭拍淡水河面、台北橋車軌燈光與貨櫃市集藍調倒影（16-35mm / 24-70mm）。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨備案：</strong>免出碼頭河岸，全程留於迪化街兩側相連百年有蓋騎樓內拍攝招牌與行人剪影。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">18:15 – 20:15</span> <span class="stop-title">寧夏夜市晚餐 <span class="stop-en">Ningxia Night Market</span></span></div>
+          <div>
+            <span class="tag-pill">Day 1 夜市</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=寧夏夜市">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>由迪化街步行約 8–10 分鐘即達；回程可由雙連站搭紅線返西門站（3個站）或 3 人夾 Uber 返昆明街。</li>
+          <li><span class="lbl">拍攝與飲食：</span>暖黃燈籠與攤檔蒸氣街拍（35mm / 50mm f/1.8 大光圈）；點餐記得走蔥、走蒜、走香菜及不辣。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section id="day2" class="panel">
+      <div class="weather-banner">
+        <strong>12月16日（三）天氣預報（12/11 查詢）— 已確認行程：</strong>約 24°C / 19°C｜日間降雨約 30%、夜間轉陣雨約 60%｜日落約 17:07<br />
+        <span class="note-muted">註：已取消中正紀念堂、永康街及青花驕麻辣鍋，早上時間更鬆動。</span>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">10:30 – 13:00</span> <span class="stop-title">早上彈性出發 ＋ 西門／沿線午餐 <span class="stop-en">Flexible Morning & Lunch</span></span></div>
+          <span class="tag-pill">已取消永康街</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">行程安排：</span>取消永康街後無需特登轉車到東門站，可睡晚一點於西門町或信義區沿線輕鬆享用午餐後直接前往台北 101 一帶（避開辣、麻、蔥、蒜、芫荽）。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">13:30 – 15:15</span> <span class="stop-title">四四南村 ＋ 台北 101 周邊 <span class="stop-en">Sisi Nan Village & Taipei 101</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">攝影點</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=四四南村">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>搭淡水信義線（紅線）至「台北101／世貿站」（2號出口），步行約 4 分鐘至四四南村。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>眷村低矮屋頂、彩色木門與後方高聳台北 101 強烈高低對比（16-35mm 廣角仰拍 / 24-70mm）。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨備案：</strong>直接轉入台北 101 購物中心室內及信義區二樓有蓋空橋連通道拍攝現代建築幾何。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">15:25 – 16:30</span> <span class="stop-title">國父紀念館（時間許可） <span class="stop-en">Sun Yat-sen Memorial Hall</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">攝影點</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=國立國父紀念館">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>由信義區沿逸仙路／仁愛路步行約 10–12 分鐘抵達。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>傳統大屋頂飛簷與後方台北 101 同框經典構圖（24-70mm / 70-200mm）。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨／彈性備案：</strong>可改往鄰近「松山文創園區（Songshan Cultural and Creative Park）」拍攝舊菸廠拱廊、中庭倒影及誠品生活松菸室內空間。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">16:45 – 17:15</span> <span class="stop-title">Apple 信義 A13（日落藍調） <span class="stop-en">Apple Xinyi A13</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">藍調約 17:07</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Apple+信義+A13">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>信義區松壽路 13 號（遠百信義 A13 街角獨棟建築）。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>無柱曲面落地玻璃幕牆、戶外水池倒影與黃昏藍調室內暖光（16-35mm / 24-70mm），亦可入店試機避雨。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">17:15 – 17:55</span> <span class="stop-title">Pokemon Center TAIPEI <span class="stop-en">Shin Kong Mitsukoshi Xinyi Place A11 3/F</span></span></div>
+          <div>
+            <span class="tag-pill">室內・A11 3樓</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pokemon+Center+TAIPEI+新光三越台北信義新天地A11">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">位置與時間：</span>台北市信義區松壽路11號 新光三越台北信義新天地 A11 3樓。營業時間：週日至週四 11:00–21:30、週五至週六 11:00–22:00。</li>
+          <li><span class="lbl">入場提示：</span>12月官方指定整理券發放日為 4、5、12、13、19、25、26、27 日；12月16日（三）非指定發券日，預計可直接進場，惟人多時現場仍可能啟動人流管制，亦是極佳大雨室內備案點。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">18:00 – 21:00</span> <span class="stop-title">晚餐（已取消青花驕）＋ 饒河街觀光夜市 <span class="stop-en">Flexible Dinner & Raohe Street Night Market</span></span></div>
+          <div>
+            <span class="tag-pill">已取消青花驕</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=饒河街觀光夜市">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">晚餐安排：</span>原定青花驕已取消，可於信義區百貨（A11/A13/統一時代）或直接前往饒河街夜市解決晚餐（避開辣、麻、蔥、蒜、香菜）。</li>
+          <li><span class="lbl">饒河街夜市交通與拍攝：</span>由信義 A11 搭 Uber（約 10–12 分鐘）或捷運至「松山站」（1/5號出口）；主攻影松山慈祐宮與夜市牌樓燈海（24-70mm / 50mm），完場搭綠線由松山站一程直達西門站。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DAY 3 -->
+    <section id="day3" class="panel">
+      <div class="weather-banner">
+        <strong>12月17日（四）天氣預報（12/11 查詢）— 暫定路線：</strong>陣雨，約 23°C / 19°C｜降雨機率約 60%（淡水海邊風較大，注意防風防雨）
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">10:30 – 16:30</span> <span class="stop-title">淡水一日慢拍（老街・紅毛城・真理大學・小白宮） <span class="stop-en">Tamsui Historic Architecture & Waterfront</span></span></div>
+          <div>
+            <span class="tag-pill tag-photo">攝影點</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=淡水紅毛城">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>西門站搭綠線至「中正紀念堂站」或「中山站」轉淡水信義線（紅線）直達終點「淡水站」（車程約 40–45 分鐘），轉乘紅 26 巴士或步行上山。</li>
+          <li><span class="lbl">拍攝題材與焦段：</span>紅毛城紅磚殖民建築、真理大學牛津學堂紅磚拱窗與大禮拜堂尖塔、小白宮白色殖民迴廊（24-70mm / 70-200mm），午後沿淡水河岸看海景光影。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨備案：</strong>淡水海邊風雨較大時，可縮短戶外行程提早搭紅線返「中山站」地下書街、誠品南西店或西門町商場避雨。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">晚上（已確認）</span> <span class="stop-title">肉次方 燒肉放題（台北峨眉店） <span class="stop-en">Power of Meat BBQ Buffet - Taipei Emei</span></span></div>
+          <div>
+            <span class="tag-pill tag-ok">晚餐已確認</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=肉次方+燒肉放題+台北峨眉店">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">位置與交通：</span>台北市萬華區峨眉街37號4樓（西門町核心，距「旅居文旅西門驛站昆明館」步行僅約 3–4 分鐘，食完直接步行返酒店休息）。</li>
+          <li><span class="lbl">飲食備註：</span>燒肉放題可自選無骨牛、豬、雞肉片及海鮮烤物，醬料與配菜注意避開辣醬、生蔥蒜及芫荽。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DAY 4 -->
+    <section id="day4" class="panel">
+      <div class="weather-banner">
+        <strong>12月18日（五）天氣預報（12/11 查詢）— 暫定路線：</strong>陣雨，約 23°C / 20°C｜日間降雨約 50%、夜間約 40%｜日落約 17:07
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">10:30 – 11:00</span> <span class="stop-title">辦理退房並寄放行李 <span class="stop-en">Hotel Check-out (Before 11:00)</span></span></div>
+          <span class="tag-pill">11:00前退房</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">安排：</span>11:00 前執齊所有物品並於「旅居文旅西門驛站昆明館」大堂辦理 Check-out 及寄放 20 kg 行李箱，輕裝出發。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">11:30 – 16:30</span> <span class="stop-title">國立故宮博物院（全室內避雨＋文化攝影） <span class="stop-en">National Palace Museum</span></span></div>
+          <div>
+            <span class="tag-pill">全室內・週五開放</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=國立故宮博物院">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>西門站搭捷運至「士林站」（1號出口出站後往前步行約 1 分鐘至中正路公車站），轉乘 <strong>紅 30 / 815 / 棕 20 / 小 18 / 小 19</strong> 巴士約 15 分鐘直達故宮正館（亦可 3 人由士林站夾 Uber 上山）。</li>
+          <li><span class="lbl">開放與拍攝規定：</span>12月18日（五）正館正常開放（09:00–17:00）。雨天可完全於室內觀展及於館內禮品店買文創手信；<strong>館內展廳拍照嚴禁使用閃光燈、補光燈、腳架及自拍棒</strong>。</li>
+          <li><span class="lbl">伴手禮提醒：</span>回程買手信建議選鳳梨酥、蛋捲、牛軋糖等常溫餅食；<strong>切勿購買任何肉類製品（如肉乾、肉鬆蛋捲、含肉火腿酥）</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">17:00 – 19:45</span> <span class="stop-title">士林夜市晚餐 <span class="stop-en">Shilin Night Market</span></span></div>
+          <div>
+            <span class="tag-pill">Day 4 夜市</span>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=士林夜市">地圖</a>
+          </div>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">交通路線：</span>由故宮乘搭紅 30 / 815 等巴士落山約 10–15 分鐘即達「劍潭站／士林夜市」；食完搭淡水信義線（紅線）一程直達西門站（車程約 15–20 分鐘）。</li>
+          <li><span class="lbl">拍攝與飲食：</span>戲院霓虹燈牌與慈諴宮廟口夜景（35mm / 50mm）；點餐避開辣與蔥蒜香菜。</li>
+        </ul>
+        <div class="rain-box heavy-only"><strong>大雨備案：</strong>直接落士林市場「地下美食街」室內用餐，完全免淋雨。</div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">20:15 – 21:30</span> <span class="stop-title">返酒店拎行李往桃園機場 <span class="stop-en">Collect Luggage & Transfer to TPE T1</span></span></div>
+          <span class="tag-pill">21:00–21:30出發</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">離開酒店時間：</span>約 20:15–20:30 返抵「旅居文旅西門驛站昆明館」領取寄放行李並整理隨身物品，於 <strong>21:00 – 21:30</strong> 出發往桃園機場第一航廈（目標約 <strong>22:00</strong> 抵達）。</li>
+          <li><span class="lbl">行李與車輛提醒：</span>3 人連同三個 20 kg 大型行李箱未必放得落普通房車 Uber，建議叫 <strong>Uber XL / 大型車</strong>，或步行至北門／台北車站乘搭<strong>桃園機場捷運</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div><span class="time-tag">23:55 – 01:55</span> <span class="stop-title">深宵機返港 <span class="stop-en">HB729 TPE T1 → HKG T1 (+1)</span></span></div>
+          <span class="tag-pill tag-warn">凌晨抵港注意</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="lbl">官方航班時間：</span>12月18日 23:55 桃園機場第一航廈起飛 → 12月19日（六）<strong>01:55 抵達香港國際機場第一航廈</strong>。</li>
+          <li><span class="lbl">抵港交通提醒：</span>凌晨 01:55 落機後一般機場快線及日間巴士已收車，需預先規劃通宵巴士（N線）、的士或家人接送返青衣／各自住所。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXPENSES -->
+    <section id="expenses" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>自訂匯率與台幣現金設定（每部機獨立）</h3>
+          <div class="form-row">
+            <label>找換店匯率 (1 TWD = HKD)：</label>
+            <input type="number" step="0.0001" id="rateInput" onchange="saveFinanceSettings()" />
+          </div>
+          <div class="form-row">
+            <label>初始台幣現金 (NT$)：</label>
+            <input type="number" step="10" id="cashInput" onchange="saveFinanceSettings()" />
+          </div>
+          <p class="note-muted">
+            目前現金 <strong>NT$4,500</strong> 標註為：<strong>待確認（總額或每人）</strong>。主要用於悠遊卡增值、夜市及小額現金消費；大型餐廳及商場建議直接刷信用卡或 Apple Pay。
+          </p>
+          <hr style="border-color: var(--border); margin: 0.75rem 0;" />
+          <div id="cashSummary" style="font-size: 0.95rem;"></div>
+        </div>
+
+        <div class="card">
+          <h3>新增消費紀錄（三人分攤）</h3>
+          <div class="form-row">
+            <input type="text" id="expTitle" placeholder="項目（例如：寧夏夜市小食）" style="flex: 1;" />
+            <input type="number" id="expAmt" placeholder="金額 (NT$)" style="width: 120px;" />
+          </div>
+          <div class="form-row">
+            <select id="expMethod">
+              <option value="cash">台幣現金扣數</option>
+              <option value="card">信用卡 / Apple Pay</option>
+            </select>
+            <select id="expSplit">
+              <option value="3">3人平均分攤</option>
+              <option value="1">個人自付</option>
+            </select>
+            <button class="active" onclick="addExpense()">加入紀錄</button>
+          </div>
+          <p class="note-muted">所有記帳資料僅儲存在你目前瀏覽器的 LocalStorage，不會影響朋友手機。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>行程消費明細</h3>
+          <button onclick="clearExpenses()">清空紀錄</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>付款方式</th>
+              <th>原價 (NT$)</th>
+              <th>折合港幣 (HK$)</th>
+              <th>每人應付</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="expTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <h3>出發前個人 Checklist（預設未勾選・每部機獨立儲存）</h3>
+          <button onclick="resetChecklist()">全部重設</button>
+        </div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+
+    <!-- CHANGELOG -->
+    <section id="changelog" class="panel">
+      <div class="card">
+        <h3>版本更新紀錄 (Changelog)</h3>
+        <div style="margin-bottom: 1rem;">
+          <strong>v0.38 — 2026年12月12日</strong>
+          <ul class="detail-list" style="margin-top:0.35rem;">
+            <li>• Day 1 與 Day 2 標註為已確認；正式取消 Day 2 永康街及青花驕麻辣鍋，改為早上彈性出發＋下午信義區與 Pokemon Center TAIPEI＋彈性晚餐／饒河街夜市。</li>
+            <li>• Day 3 暫定日間前往淡水（老街、紅毛城、真理大學、小白宮），晚上返西門町食已確認之「肉次方 燒肉放題（台北峨眉店）」。</li>
+            <li>• Day 4 暫定 11:00 退房寄放行李後前往國立故宮博物院（全室內避雨）＋士林夜市晚餐，約 20:30 返酒店拎行李往桃園機場搭 HB729。</li>
+          </ul>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>v0.34 — 2026年12月12日</strong>
+          <ul class="detail-list" style="margin-top:0.35rem;">
+            <li>• 更新 Day 1 完整動線：HKIA 集合 → 桃園機捷 → 北門站 → 酒店寄放行李 → 西門町午餐 → 西門紅樓 → 總統府 → 二二八和平公園 → 自由廣場 → 15:35 返酒店正式 Check-in → 大稻埕（迪化街百年騎樓＋碼頭藍調）→ 寧夏夜市。</li>
+            <li>• 取消原定 Day 2 早上中正紀念堂行程。</li>
+          </ul>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>v0.32 — 2026年12月11日</strong>
+          <ul class="detail-list" style="margin-top:0.35rem;">
+            <li>• Day 2 新增 17:15 Pokemon Center TAIPEI（新光三越信義新天地 A11 3/F），銜接 16:45 Apple 信義 A13。</li>
+            <li>• 修正去程 HB702（10:35 抵 TPE）及回程 HB729 官方時間（23:55 TPE T1 → 01:55 HKG T1），離開酒店改為 21:00–21:30。</li>
+            <li>• 更新 12/11 查詢之四日天氣預報及日落時間。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tpe_trip_v038_state';
+    const DEFAULT_ITEMS = [
+      '香港身份證（HKID）及有效特區護照',
+      '已列印並親筆簽名之 A4 入台證（台灣入出境許可證）',
+      '台灣網路入國登記表（Arrival Card）確認頁',
+      'Allianz 金級旅遊保險保單電子檔／列印本',
+      '相機機身、鏡頭（廣角／標準／長焦）及已格式化記憶卡',
+      '相機備用電池（必須放手提隨身行李）',
+      '行動電源 / 尿袋（必須放手提隨身行李，不可寄艙）',
+      '防水鞋／防滑鞋、折疊雨傘及鏡頭拭鏡布',
+      '台灣悠遊卡（EasyCard）',
+      '台灣 eSIM / 漫遊數據設定確認'
+    ];
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      weatherMode: 'light',
+      rate: 0.2369,
+      initialCash: 4500,
+      expenses: [],
+      checks: {}
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function setWeatherMode(mode) {
+      state.weatherMode = mode;
+      document.body.classList.toggle('heavy-rain', mode === 'heavy');
+      document.getElementById('btnLight').classList.toggle('active', mode === 'light');
+      document.getElementById('btnHeavy').classList.toggle('active', mode === 'heavy');
+      saveState();
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function copyAddr() {
+      navigator.clipboard.writeText('台北市萬華區昆明街46號').then(() => {
+        const el = document.getElementById('copyStatus');
+        el.textContent = '已複製：台北市萬華區昆明街46號';
+        setTimeout(() => { el.textContent = ''; }, 3000);
+      });
+    }
+
+    function saveFinanceSettings() {
+      state.rate = parseFloat(document.getElementById('rateInput').value) || 0.2369;
+      state.initialCash = parseFloat(document.getElementById('cashInput').value) || 0;
+      saveState();
+      renderExpenses();
+    }
+
+    function addExpense() {
+      const title = document.getElementById('expTitle').value.trim();
+      const amt = parseFloat(document.getElementById('expAmt').value);
+      const method = document.getElementById('expMethod').value;
+      const split = parseInt(document.getElementById('expSplit').value, 10);
+      if (!title || isNaN(amt) || amt <= 0) return;
+      state.expenses.push({ id: Date.now(), title, amt, method, split });
+      document.getElementById('expTitle').value = '';
+      document.getElementById('expAmt').value = '';
+      saveState();
+      renderExpenses();
+    }
+
+    function removeExpense(id) {
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      saveState();
+      renderExpenses();
+    }
+
+    function clearExpenses() {
+      state.expenses = [];
+      saveState();
+      renderExpenses();
+    }
+
+    function renderExpenses() {
+      document.getElementById('rateInput').value = state.rate;
+      document.getElementById('cashInput').value = state.initialCash;
+      const tbody = document.getElementById('expTableBody');
+      tbody.innerHTML = '';
+
+      let cashSpent = 0;
+      let totalTwd = 0;
+      let myShareTwd = 0;
+
+      if (state.expenses.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="note-muted">暫無消費紀錄，可隨時新增並自動計算三人分攤。</td></tr>';
+      } else {
+        state.expenses.forEach(item => {
+          totalTwd += item.amt;
+          if (item.method === 'cash') cashSpent += item.amt;
+          const perPerson = item.amt / item.split;
+          myShareTwd += perPerson;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${item.title}</td>
+            <td>${item.method === 'cash' ? '現金' : '卡/Apple Pay'}</td>
+            <td>NT$${item.amt.toFixed(0)}</td>
+            <td>HK$${(item.amt * state.rate).toFixed(1)}</td>
+            <td>NT$${perPerson.toFixed(0)} (HK$${(perPerson * state.rate).toFixed(1)})</td>
+            <td><button onclick="removeExpense(${item.id})">刪除</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      const remainCash = state.initialCash - cashSpent;
+      document.getElementById('cashSummary').innerHTML = `
+        剩餘台幣現金：<strong>NT$${remainCash.toFixed(0)}</strong>（約 HK$${(remainCash * state.rate).toFixed(1)}）<br />
+        累計總支出：NT$${totalTwd.toFixed(0)}（約 HK$${(totalTwd * state.rate).toFixed(1)}）｜
+        個人應付總額：NT$${myShareTwd.toFixed(0)}（約 HK$${(myShareTwd * state.rate).toFixed(1)}）
+      `;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = '';
+      DEFAULT_ITEMS.forEach((label, idx) => {
+        const checked = !!state.checks[idx];
+        const row = document.createElement('label');
+        row.className = 'checklist-item';
+        row.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck(${idx}, this.checked)" />
+          <span class="${checked ? 'done-text' : ''}">${label}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function toggleCheck(idx, val) {
+      state.checks[idx] = val;
+      saveState();
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      state.checks = {};
+      saveState();
+      renderChecklist();
+    }
+
+    setWeatherMode(state.weatherMode);
+    renderExpenses();
+    renderChecklist();
+  </script>
+</body>
+</html>
